@@ -1,0 +1,41 @@
+name: Publicar Bela Massa no Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: bela-massa-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Baixar a versão do site
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --retry-max-time 90 \
+            --connect-timeout 10 --max-time 45 \
+            "https://codeload.github.com/${GITHUB_REPOSITORY}/tar.gz/${GITHUB_SHA}" --output source.tar.gz
+          mkdir -p site
+          tar -xzf source.tar.gz -C site --strip-components=2 --wildcards '*/dist/*'
+          test -s site/index.html
+          test -s site/style.css
+          test -s site/app.js
+      - name: Empacotar o site
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: site
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

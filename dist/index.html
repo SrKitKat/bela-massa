@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#361015"><meta name="description" content="Conheça a Pastelaria Bela Massa, explore o cardápio e monte seu pedido.">
+<title>Bela Massa — Pastelaria artesanal</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="preload" href="assets/hero.webp" as="image"><link rel="stylesheet" href="style.css"><script src="app.js" type="module"></script>
+</head>
+<body id="inicio">
+<a class="skip" href="#cardapio">Pular para o cardápio</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5L3 10Zm3 0 4-6m8 6-4-6m-5 9 1 4m5-4-1 4"/></symbol><symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 5.8a5 5 0 0 0-7.1 0L12 7.5l-1.7-1.7a5 5 0 0 0-7.1 7.1l1.7 1.7 7.1 7.1 7.1-7.1 1.7-1.7a5 5 0 0 0 0-7.1Z"/></symbol><symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol></svg>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="#inicio" aria-label="Bela Massa, início"><svg viewBox="0 0 50 42" aria-hidden="true"><path d="M14 30C3 30 4 13 13 13 15 2 30 1 33 11c9-1 16 10 9 16l-8 2 2 8-20 3-2-10Zm3 4L35 30M15 28l-2-7m12 8 1-8m7 6 4-6"/></svg><span><small>PASTELARIA</small><strong>Bela Massa</strong></span></a>
+<nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#cozinha">Nossa cozinha</a><a href="#contato">Contato</a></nav>
+<button id="cart-open" class="cart-btn" type="button"><svg><use href="#basket"/></svg><span>Sacola</span><b id="cart-count">0</b></button>
+</div>
+</header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-photo"></div><div class="hero-shade"></div><div class="awning" aria-hidden="true"></div>
+<div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="hero-inner">
+<p class="eyebrow"><span></span> PASTELARIA ARTESANAL</p>
+<h1 id="hero-title">Crocante<br> por fora.<br><em>Generoso por dentro.</em></h1>
+<p class="hero-description">Do pastel dourado ao último brigadeiro, escolha o que vai deixar seu dia mais gostoso.</p>
+<div class="hero-actions"><a class="button gold" href="#cardapio"><svg><use href="#basket"/></svg> Ver cardápio</a><a class="underlink" href="#cozinha">Conheça a cozinha</a></div>
+</div>
+</section>
+<div class="category-band" aria-label="Explore o cardápio">
+<div class="wrap categories">
+<a href="#cardapio" data-jump="Pastéis"><img src="assets/queijo.webp" alt="" width="86" height="70"><span>Pastéis<small>Massa crocante</small></span></a>
+<a href="#cardapio" data-jump="Salgados"><img src="assets/coxinha.webp" alt="" width="86" height="70"><span>Salgados<small>Receitas da casa</small></span></a>
+<a href="#cardapio" data-jump="Bolos"><img src="assets/bolo.webp" alt="" width="86" height="70"><span>Bolos<small>Uma boa fatia</small></span></a>
+<a href="#cardapio" data-jump="Doces"><img src="assets/brigadeiro.webp" alt="" width="86" height="70"><span>Doces<small>Pra fechar</small></span></a>
+</div>
+</div>
+<section id="cardapio" class="menu wrap">
+<div class="section-head"><div><p class="eyebrow">FEITO PRA DAR VONTADE</p><h2>Nosso cardápio<span>.</span></h2></div><label class="search"><svg><use href="#search-icon"/></svg><input id="search" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio"></label></div>
+<div class="menu-tools"><div id="filters" class="filters" aria-label="Categorias"></div><button id="only-favorites" class="favorite-filter"><svg><use href="#heart"/></svg> Favoritos</button></div>
+<div id="products" class="products"></div>
+<p id="empty-results" hidden>Nenhum sabor encontrado.</p>
+</section>
+<section id="combo" class="combo">
+<div class="wrap combo-inner"><div><p class="eyebrow">PASTEL + COXINHA + REFRIGERANTE</p><h2>O combo<br><em>da casa.</em></h2><p>Escolha o recheio e complete seu trio.</p><button class="button gold" id="combo-order">Montar combo <b>R$ 24,90</b></button></div><figure class="combo-photo"><img src="assets/combo.webp" alt="Pastel, coxinha e refrigerante" width="500" height="350" loading="lazy"></figure></div>
+</section>
+<section id="cozinha" class="kitchen wrap">
+<div class="kitchen-intro"><p class="eyebrow">NOSSA COZINHA</p><h2>Da massa<br>à <em>primeira mordida.</em></h2><p>O cuidado começa na bancada e termina quando a massa fica dourada e leve.</p></div>
+<div class="process"><figure class="reveal"><img src="assets/massa.webp" alt="Mãos abrindo a massa em uma bancada enfarinhada" width="460" height="365" loading="lazy"><figcaption><b>Abrir a massa</b><span>Fina na medida para ficar crocante.</span></figcaption></figure><figure class="reveal"><img src="assets/recheio.webp" alt="Pastel sendo fechado com um garfo" width="460" height="365" loading="lazy"><figcaption><b>Rechear e fechar</b><span>Recheio generoso, bordas bem fechadas.</span></figcaption></figure></div>
+</section>
+<section class="shelf" aria-labelledby="shelf-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">DO BALCÃO</p><h2 id="shelf-title">Escolha sua próxima mordida.</h2></div><div class="shelf-nav"><button id="shelf-prev" aria-label="Anterior">‹</button><button id="shelf-next" aria-label="Próximo">›</button></div></div><div id="shelf-track" class="shelf-track" tabindex="0" aria-label="Vitrine de sabores"></div></div></section>
+</main>
+<footer id="contato"><div class="wrap footer-inner"><div><a class="brand" href="#inicio"><span><small>PASTELARIA</small><strong>Bela Massa</strong></span></a><p>Pastéis, salgados e doces.</p></div><div><h2>Seu pedido</h2><p>Monte sua lista e salve o resumo para combinar a retirada com a pastelaria.</p><button id="cart-footer" class="button gold">Abrir sacola</button></div><div><h2>Explore</h2><a href="#cardapio">Cardápio</a><a href="#cozinha">Nossa cozinha</a></div></div>
+<div class="wrap footer-credit"><p>© 2026 Bela Massa</p><p>Criado por <a href="https://github.com/SrKitKat">SrKitKat no GitHub</a></p></div>
+</footer>
+<dialog id="product-dialog" aria-labelledby="product-name"></dialog>
+<dialog id="cart-dialog" class="drawer" aria-labelledby="cart-title"><div id="cart-content"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
